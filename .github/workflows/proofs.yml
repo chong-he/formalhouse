@@ -70,6 +70,11 @@ jobs:
     if: needs.changes.outputs.any == 'true'
     runs-on: ubuntu-latest
     steps:
+      # The build step applies the Charon patch, and the cache key hashes it.
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github
+
       # `charon-driver` is a rustc driver linked against the nightly in Charon's rust-toolchain
       # file, so that toolchain is cached with the binaries. The binaries alone cannot start.
       - name: Cache charon/aeneas builds
