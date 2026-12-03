@@ -1,8 +1,6 @@
 #!/usr/bin/env bash
 #
 # Regenerate the Lean translation.
-#
-#   Rust --Charon--> LLBC --Aeneas--> StateProcessing/{Types,Funs}.lean
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
