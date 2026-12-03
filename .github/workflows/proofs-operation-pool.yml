@@ -16,7 +16,7 @@ on:
       - 'consensus/types/src/exit/voluntary_exit.rs'
       - 'verification/operation_pool/**'
       - '.github/workflows/lean-proofs.yml'
-      - '.github/workflows/operation-pool-proofs.yml'
+      - '.github/workflows/proofs-operation-pool.yml'
   pull_request:
     paths:
       - 'consensus/state_processing/src/per_block_processing/verify_exit.rs'
@@ -28,7 +28,7 @@ on:
       - 'consensus/types/src/exit/voluntary_exit.rs'
       - 'verification/operation_pool/**'
       - '.github/workflows/lean-proofs.yml'
-      - '.github/workflows/operation-pool-proofs.yml'
+      - '.github/workflows/proofs-operation-pool.yml'
   workflow_dispatch:
 
 concurrency:
