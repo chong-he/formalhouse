@@ -5,7 +5,10 @@
 -- `blst::min_pk::PublicKey` is in `ExternalTypes.lean`, which holds the types that extracted crates
 -- share.
 import Aeneas
-import ExternalTypes
+
+/-- [blst::min_pk::PublicKey] -/
+--@[rust_type "blst::min_pk::PublicKey"]
+--axiom blst.min_pk.PublicKey : Type
 
 /-- [bls::generic_public_key_bytes::GenericPublicKeyBytes]
     Source: 'crypto/bls/src/generic_public_key_bytes.rs'

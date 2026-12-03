@@ -14,10 +14,6 @@ git = "https://github.com/AeneasVerif/aeneas"
 rev = "nightly-2026.11.23-2e3d448"
 subDir = "backends/lean"
 
-# Opaque external types that extracted crates share.
-[[lean_lib]]
-name = "ExternalTypes"
-
 # The `verify_exit` and `verify_proposer_slashing` cores of the `state_processing` crate.
 [[lean_lib]]
 name = "StateProcessing"
