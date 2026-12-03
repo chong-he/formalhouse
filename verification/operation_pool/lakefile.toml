@@ -5,13 +5,13 @@ defaultTargets = ["StateProcessing"]
 [leanOptions]
 autoImplicit = false
 
-# The Lean library of Aeneas, at a release.
-# `rev` is the only place the Aeneas version is set; `extract.sh` reads this file to download it. 
-# After updating a version, run `lake update aeneas`.
+# The Lean library of Aeneas. `StateProcessing/Generated.lean` must be produced by the `charon`
+# and `aeneas` binaries of the same revision. 
+# After changing it, run `lake update aeneas`.
 [[require]]
 name = "aeneas"
 git = "https://github.com/AeneasVerif/aeneas"
-rev = "nightly-2026.11.23-2e3d448"
+rev = "fb44cb400eb6bfe7dce97422ebe8fa748b7e4f9b"
 subDir = "backends/lean"
 
 # The `verify_exit` and `verify_proposer_slashing` cores of the `state_processing` crate.

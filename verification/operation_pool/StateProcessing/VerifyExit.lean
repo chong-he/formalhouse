@@ -1,4 +1,4 @@
-import StateProcessing.Funs
+import StateProcessing.Generated
 
 /-!
 # The `verify_exit` cores

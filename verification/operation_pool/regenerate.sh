@@ -1,12 +1,17 @@
 #!/usr/bin/env bash
 #
-# Regenerate the Lean translation.
+# Regenerate StateProcessing/Generated.lean, the Lean translation of the Rust. CI runs this script
+# and fails if the result differs from the committed file.
 set -euo pipefail
+
+CHARON=${CHARON:-charon}
+AENEAS=${AENEAS:-aeneas}
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO="$(cd "$HERE/../.." && pwd)"
+OUT="$(mktemp -d)"
+trap 'rm -rf "$OUT"' EXIT
 
-# Update the translated function in Lean if the Rust function changes
 # `--start-from`: the functions to translate. `--include`: what they use that is translated too.
 # The rest of the crate stays opaque, and nothing generic over `EthSpec` is reachable from the
 # three functions. `--opaque`: types that the included code names and that stay opaque.
@@ -28,45 +33,17 @@ SELECTION=(
     --opaque 'ssz::BitfieldError'
 )
 
-# Download Aeneas by reading the `lakefile.toml` file for the version
-RELEASE="$(sed -n 's/^rev = "\(nightly-[^"]*\)"$/\1/p' "$HERE/lakefile.toml")"
-AENEAS_DIR="${AENEAS_DIR:-$HERE/../deps/aeneas-$RELEASE}"
-if [[ ! -x "$AENEAS_DIR/aeneas" ]]; then
-    case "$(uname -s)-$(uname -m)" in
-        Linux-x86_64) PLATFORM=linux-x86_64 ;;
-        Linux-aarch64) PLATFORM=linux-aarch64 ;;
-        Darwin-arm64) PLATFORM=macos-aarch64 ;;
-        *) echo "No Aeneas release for $(uname -s)-$(uname -m)." >&2; exit 1 ;;
-    esac
-    echo "Downloading Aeneas $RELEASE ($PLATFORM) to $AENEAS_DIR"
-    mkdir -p "$AENEAS_DIR"
-    curl -fL "https://github.com/AeneasVerif/aeneas/releases/download/$RELEASE/aeneas-$PLATFORM.tar.gz" \
-        | tar -xz -C "$AENEAS_DIR"
-fi
-
-# Charon: Rust to LLBC.
-LLBC="$HERE/.lake/state_processing.llbc"
-mkdir -p "$HERE/.lake"
+# Charon: Rust to LLBC. It compiles with its own nightly, so it gets its own target directory.
+# `-- --lib`: without it Charon translates the crate's binaries into opaque bodies.
 (
     cd "$REPO/consensus/state_processing"
-    CARGO_TARGET_DIR="${CHARON_TARGET_DIR:-$REPO/target/charon}" \
-    CARGO_RESOLVER_FEATURE_UNIFICATION=workspace \
-        "$AENEAS_DIR/charon" cargo \
-        --preset=aeneas \
-        --sysroot default \
-        --opaque crate \
-        "${SELECTION[@]}" \
-        --dest-file "$LLBC" \
-        -- --lib -Zfeature-unification
+    CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-$REPO/target/charon}" \
+        "$CHARON" cargo --preset=aeneas --opaque crate "${SELECTION[@]}" \
+        --dest-file "$OUT/pure.llbc" -- --lib
 )
 
-# Aeneas: LLBC to Lean.
-# `-loops-to-rec`: loops become recursive functions, the form proofs unfold.
-# `-use-lean-modules false`: plain files, so the hand-written `TypesExternal.lean` can import them.
-"$AENEAS_DIR/aeneas" -backend lean "$LLBC" \
-    -dest "$HERE/StateProcessing" \
-    -split-files \
-    -loops-to-rec \
-    -filter-trait-methods \
-    -use-lean-modules false \
-    -no-progress-bar
+# Aeneas: LLBC to Lean. It names the output after the LLBC file.
+"$AENEAS" -backend lean "$OUT/pure.llbc" -dest "$OUT"
+
+mv "$OUT/Pure.lean" "$HERE/StateProcessing/Generated.lean"
+echo "wrote $HERE/StateProcessing/Generated.lean"
