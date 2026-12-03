@@ -6,49 +6,34 @@
 -- share.
 import Aeneas
 import ExternalTypes
-open Aeneas Aeneas.Std Result ControlFlow Error
-set_option linter.dupNamespace false
-set_option linter.hashCommand false
-set_option linter.unusedVariables false
-set_option linter.style.whitespace false
-set_option linter.style.setOption false
-set_option linter.style.longLine false
-set_option linter.internalConstructors false
-
-/- You can set the `maxHeartbeats` value with the `-max-heartbeats` CLI option -/
-set_option maxHeartbeats 1000000
-
-/- You can set the `maxRecDepth` value with the `-max-recdepth` CLI option -/
-set_option maxRecDepth 2048
 
 /-- [bls::generic_public_key_bytes::GenericPublicKeyBytes]
-    Source: 'crypto/bls/src/generic_public_key_bytes.rs', lines 20:0-20:37
+    Source: 'crypto/bls/src/generic_public_key_bytes.rs'
     Name pattern: [bls::generic_public_key_bytes::GenericPublicKeyBytes]
     Visibility: public -/
 @[rust_type "bls::generic_public_key_bytes::GenericPublicKeyBytes"]
 axiom bls.generic_public_key_bytes.GenericPublicKeyBytes (Pub : Type _) : Type
 
 /-- [ssz_types::Error]
-    Source: '/cargo/git/checkouts/ssz_types-19f835ca387d51e3/8955d22/src/lib.rs', lines 86:0-86:14
+    Source: '/cargo/git/checkouts/ssz_types-19f835ca387d51e3/8955d22/src/lib.rs'
     Name pattern: [ssz_types::Error]
     Visibility: public -/
 @[rust_type "ssz_types::Error"]
 axiom ssz_types.Error : Type
 
 /-- [types::state::beacon_state::BeaconStateError]
-    Source: 'consensus/types/src/state/beacon_state.rs', lines 97:0-97:25
+    Source: 'consensus/types/src/state/beacon_state.rs'
     Name pattern: [types::state::beacon_state::BeaconStateError]
     Visibility: public -/
 @[rust_type "types::state::beacon_state::BeaconStateError"]
 axiom types.state.beacon_state.BeaconStateError : Type
 
 /-- [state_processing::consensus_context::ContextError]
-    Source: 'consensus/state_processing/src/consensus_context.rs', lines 36:0-41:1
+    Source: 'consensus/state_processing/src/consensus_context.rs'
     Visibility: public -/
 axiom consensus_context.ContextError : Type
 
 /-- [state_processing::per_block_processing::signature_sets::Error]
-    Source: 'consensus/state_processing/src/per_block_processing/signature_sets.rs', lines 23:0-52:1
+    Source: 'consensus/state_processing/src/per_block_processing/signature_sets.rs'
     Visibility: public -/
 axiom per_block_processing.signature_sets.Error : Type
-

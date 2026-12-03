@@ -1,16 +1,8 @@
--- External types that extracted crates share.
+-- External types shared by the extracted crates, so that each type is declared only once.
+-- Each crate's `TypesExternal.lean` imports this file.
 --
--- Aeneas declares an external type at the root namespace, so two extracted crates that mention the
--- same type would each declare it. Such a type lives here, and each crate's `TypesExternal.lean`
--- imports this file.
---
--- Everything in this file is TRUSTED, and left opaque: nothing is assumed about these types
--- beyond their existence.
+-- These types are opaque: nothing is assumed about them except that they exist.
 import Aeneas
-open Aeneas Aeneas.Std Result ControlFlow Error
-set_option linter.dupNamespace false
-set_option linter.hashCommand false
-set_option linter.unusedVariables false
 
 /-- [blst::min_pk::PublicKey] -/
 @[rust_type "blst::min_pk::PublicKey"]
