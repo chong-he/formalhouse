@@ -19,6 +19,7 @@ open Aeneas Aeneas.Std Result
 namespace state_processing
 
 open types.core.slot_epoch (Epoch)
+open types.core.slot_epoch.Epoch.Insts
 open types.validator.validator (Validator)
 open types.exit.voluntary_exit (VoluntaryExit)
 open per_block_processing.verify_exit
@@ -30,15 +31,13 @@ open per_block_processing.errors
 statements about natural numbers. -/
 
 theorem epoch_partial_cmp (a b : Epoch) :
-    types.core.slot_epoch.Epoch.Insts.CoreCmpPartialOrdEpoch.partial_cmp a b =
-      ok (some (compare a.val b.val)) := by
-  simp [types.core.slot_epoch.Epoch.Insts.CoreCmpPartialOrdEpoch.partial_cmp,
-    types.core.slot_epoch.Epoch.Insts.CoreCmpOrd.cmp]
+    CoreCmpPartialOrdEpoch.partial_cmp a b = ok (some (compare a.val b.val)) := by
+  simp [CoreCmpPartialOrdEpoch.partial_cmp, CoreCmpOrd.cmp]
 
 /-- `a <= b` on epochs. -/
 theorem epoch_le (a b : Epoch) :
-    core.cmp.PartialOrd.le.trait_default
-      types.core.slot_epoch.Epoch.Insts.CoreCmpPartialOrdEpoch a b = ok (decide (a.val ≤ b.val)) := by
+    core.cmp.PartialOrd.le.trait_default CoreCmpPartialOrdEpoch a b =
+      ok (decide (a.val ≤ b.val)) := by
   simp only [core.cmp.PartialOrd.le.trait_default, core.cmp.PartialOrd.le.default,
     core.cmp.PartialOrd.le_body, epoch_partial_cmp, bind_tc_ok, ok.injEq]
   rw [Bool.eq_iff_iff]
@@ -47,8 +46,8 @@ theorem epoch_le (a b : Epoch) :
 
 /-- `a < b` on epochs. -/
 theorem epoch_lt (a b : Epoch) :
-    core.cmp.PartialOrd.lt.trait_default
-      types.core.slot_epoch.Epoch.Insts.CoreCmpPartialOrdEpoch a b = ok (decide (a.val < b.val)) := by
+    core.cmp.PartialOrd.lt.trait_default CoreCmpPartialOrdEpoch a b =
+      ok (decide (a.val < b.val)) := by
   simp only [core.cmp.PartialOrd.lt.trait_default, core.cmp.PartialOrd.lt.default,
     core.cmp.PartialOrd.lt_body, epoch_partial_cmp, bind_tc_ok, ok.injEq]
   rw [Bool.eq_iff_iff]
@@ -56,8 +55,8 @@ theorem epoch_lt (a b : Epoch) :
 
 /-- `a >= b` on epochs. -/
 theorem epoch_ge (a b : Epoch) :
-    core.cmp.PartialOrd.ge.trait_default
-      types.core.slot_epoch.Epoch.Insts.CoreCmpPartialOrdEpoch a b = ok (decide (b.val ≤ a.val)) := by
+    core.cmp.PartialOrd.ge.trait_default CoreCmpPartialOrdEpoch a b =
+      ok (decide (b.val ≤ a.val)) := by
   simp only [core.cmp.PartialOrd.ge.trait_default, core.cmp.PartialOrd.ge.default,
     core.cmp.PartialOrd.ge_body, epoch_partial_cmp, bind_tc_ok, ok.injEq]
   rw [Bool.eq_iff_iff]
@@ -65,15 +64,14 @@ theorem epoch_ge (a b : Epoch) :
   omega
 
 /-- `a == b` on epochs. -/
-theorem epoch_eq (a b : Epoch) :
-    types.core.slot_epoch.Epoch.Insts.CoreCmpPartialEqEpoch.eq a b = ok (decide (a = b)) := by
-  simp [types.core.slot_epoch.Epoch.Insts.CoreCmpPartialEqEpoch.eq]
+theorem epoch_eq (a b : Epoch) : CoreCmpPartialEqEpoch.eq a b = ok (decide (a = b)) := by
+  simp [CoreCmpPartialEqEpoch.eq]
 
 /-- `Validator::is_active_at`: `activation_epoch <= epoch < exit_epoch`. -/
 theorem is_active_at_eq (v : Validator) (epoch : Epoch) :
-    types.validator.validator.Validator.is_active_at v epoch =
+    Validator.is_active_at v epoch =
       ok (decide (v.activation_epoch.val ≤ epoch.val ∧ epoch.val < v.exit_epoch.val)) := by
-  simp only [types.validator.validator.Validator.is_active_at, epoch_le, epoch_lt]
+  simp only [Validator.is_active_at, epoch_le, epoch_lt]
   by_cases h : v.activation_epoch.val ≤ epoch.val <;> simp [h]
 
 /-! ## The validator-record checks -/
@@ -114,33 +112,18 @@ theorem verify_exit_validator_checks_eq (validator : Option Validator) (exit : V
   | none => simp [verify_exit_validator_checks, error, BlockOperationError.invalid]
   | some v =>
     simp only [verify_exit_validator_checks, is_active_at_eq, epoch_eq, epoch_ge]
-    by_cases hact : v.activation_epoch.val ≤ currentEpoch.val ∧ currentEpoch.val < v.exit_epoch.val
-    swap
-    · simp [hact, BlockOperationError.invalid]
-    by_cases hfar : v.exit_epoch = farFutureEpoch
-    swap
-    · simp [hact, hfar, BlockOperationError.invalid]
-    -- `simp` rewrites the exit epoch to the far-future epoch, so restate activity in that form.
-    have hlt : currentEpoch.val < farFutureEpoch.val := hfar ▸ hact.2
-    by_cases hfut : exit.epoch.val ≤ currentEpoch.val
-    swap
-    · have hfuture : currentEpoch.val < exit.epoch.val := by omega
-      simp [hact, hlt, hfar, hfut, hfuture, BlockOperationError.invalid]
-    have hreached : ¬ currentEpoch.val < exit.epoch.val := by omega
-    cases hadd : U64.checked_add v.activation_epoch shardCommitteePeriod with
-    | none =>
-      -- The sum overflows: `safe_add` fails, and `?` turns that into an `ArithError`.
-      simp [hact, hlt, hfar, hfut, hreached, hadd,
-        types.core.slot_epoch.Epoch.Insts.Safe_arithSafeArithU64.safe_add, lift,
-        core.result.Result.Insts.CoreOpsTry.branch,
-        core.result.Result.Insts.CoreOpsTry_traitFromResidualResult.from_residual,
-        BlockOperationError.Insts.CoreConvertFromArithError.from]
-    | some earliest =>
-      by_cases hold : earliest.val ≤ currentEpoch.val <;>
-      simp [hact, hlt, hfar, hfut, hreached, hadd, hold,
-        types.core.slot_epoch.Epoch.Insts.Safe_arithSafeArithU64.safe_add, lift,
-        P.Insts.CoreOpsFunctionFnOnceTupleU64Epoch.call_once, types.core.slot_epoch.Epoch.new,
-        core.result.Result.Insts.CoreOpsTry.branch, BlockOperationError.invalid]
+    -- Try every combination of the checks passing or failing; `simp_all` closes each one.
+    cases hadd : U64.checked_add v.activation_epoch shardCommitteePeriod <;>
+    by_cases hact : v.activation_epoch.val ≤ currentEpoch.val ∧
+        currentEpoch.val < v.exit_epoch.val <;>
+    by_cases hfar : v.exit_epoch = farFutureEpoch <;>
+    by_cases hfut : currentEpoch.val < exit.epoch.val <;>
+    simp_all [Nat.not_lt_of_le, Safe_arithSafeArithU64.safe_add, lift,
+      P.Insts.CoreOpsFunctionFnOnceTupleU64Epoch.call_once, Epoch.new,
+      core.result.Result.Insts.CoreOpsTry.branch,
+      core.result.Result.Insts.CoreOpsTry_traitFromResidualResult.from_residual,
+      BlockOperationError.Insts.CoreConvertFromArithError.from, BlockOperationError.invalid]
+    split <;> rfl
 
 /-! ## The pending-balance check -/
 

@@ -8,8 +8,7 @@ import StateProcessing.VerifyExit
 check that reads the proposer's record to `verify_proposer_is_slashable`, which is
 free of `EthSpec`. This file states what that function computes.
 
-It returns `Ok` exactly when the proposer exists and its record passes `SlashableChecks`. It
-cannot panic: the theorem gives the returned value.
+It cannot panic: the theorem gives the returned value.
 -/
 
 open Aeneas Aeneas.Std Result
