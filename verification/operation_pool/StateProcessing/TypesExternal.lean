@@ -7,8 +7,8 @@
 import Aeneas
 
 /-- [blst::min_pk::PublicKey] -/
---@[rust_type "blst::min_pk::PublicKey"]
---axiom blst.min_pk.PublicKey : Type
+@[rust_type "blst::min_pk::PublicKey"]
+axiom blst.min_pk.PublicKey : Type
 
 /-- [bls::generic_public_key_bytes::GenericPublicKeyBytes]
     Source: 'crypto/bls/src/generic_public_key_bytes.rs'
