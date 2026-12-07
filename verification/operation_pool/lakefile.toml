@@ -1,11 +1,11 @@
 name = "operation_pool_proofs"
-defaultTargets = ["StateProcessing"]
+defaultTargets = ["StateProcessing", "OperationPool"]
 
 # A name that does not resolve is an error, not a new variable.
 [leanOptions]
 autoImplicit = false
 
-# The Lean library of Aeneas. `StateProcessing/Generated.lean` must be produced by the `charon`
+# The Lean library of Aeneas. Each `Generated.lean` must be produced by the `charon`
 # and `aeneas` binaries of the same revision. 
 # After changing it, run `lake update aeneas`.
 [[require]]
@@ -17,3 +17,7 @@ subDir = "backends/lean"
 # The `verify_exit` and `verify_proposer_slashing` cores of the `state_processing` crate.
 [[lean_lib]]
 name = "StateProcessing"
+
+# The `filter_limit_operations` function of the `operation_pool` crate.
+[[lean_lib]]
+name = "OperationPool"
