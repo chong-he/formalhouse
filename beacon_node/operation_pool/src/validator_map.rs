@@ -1,10 +1,7 @@
 //! A map of operations keyed by validator index.
 //!
-//! `insert` and `retain` are the only functions that write the map, and `insert` computes the key
-//! from the value. The Lean proofs in `verification/operation_pool` extract `new` and `insert`,
-//! and prove that the operations of a map are about pairwise distinct validators.
-//!
-//! Nothing in this module depends on `EthSpec`, which keeps the extracted code small.
+//! `insert` computes the key from the value, so an operation is always stored under the index of
+//! its validator. The Lean proofs are in `verification/operation_pool`.
 
 use std::collections::{HashMap, hash_map};
 
