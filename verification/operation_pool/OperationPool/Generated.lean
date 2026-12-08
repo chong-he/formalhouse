@@ -18,10 +18,139 @@ set_option maxHeartbeats 1000000
 /- You can set the `maxRecDepth` value with the `-max-recdepth` CLI option -/
 set_option maxRecDepth 2048
 
+/- You can remove the following line by using the CLI option `-all-computable`: -/
+noncomputable section
+
 namespace operation_pool
 
+/-- Trait declaration: [core::hash::BuildHasher]
+    Source: '/rustc/library/core/src/hash/mod.rs', lines 637:0-637:21
+    Name pattern: [core::hash::BuildHasher]
+    Visibility: public -/
+@[rust_trait "core::hash::BuildHasher" (parentClauses := ["HasherInst"])]
+structure core.hash.BuildHasher (Self : Type _) (Self_Hasher : Type _) where
+  HasherInst : core.hash.Hasher Self_Hasher
+  build_hasher : Self → Result Self_Hasher
+
+/-- [core::hash::impls::{impl core::hash::Hash for u64}::hash]:
+    Source: '/rustc/library/core/src/hash/mod.rs', lines 813:16-813:56; this code is generated from a macro invocation at: '/rustc/library/core/src/hash/mod.rs', lines 831:4-844:5
+    Name pattern: [core::hash::impls::{core::hash::Hash<u64>}::hash]
+    Visibility: public -/
+@[rust_fun "core::hash::impls::{core::hash::Hash<u64>}::hash"]
+axiom U64.Insts.CoreHashHash.hash
+  {H : Type _} (HasherInst : core.hash.Hasher H) : Std.U64 → H → Result H
+
+/-- Trait implementation: [core::hash::impls::{impl core::hash::Hash for u64}]
+    Source: '/rustc/library/core/src/hash/mod.rs', lines 811:12-811:29; this code is generated from a macro invocation at: '/rustc/library/core/src/hash/mod.rs', lines 831:4-844:5
+    Name pattern: [core::hash::Hash<u64>] -/
+@[reducible, rust_trait_impl "core::hash::Hash<u64>"]
+def U64.Insts.CoreHashHash : core.hash.Hash Std.U64 := {
+  hash := fun {H : Type} (HasherInst : core.hash.Hasher H) =>
+    U64.Insts.CoreHashHash.hash HasherInst
+}
+
+/-- [std::collections::hash::map::HashMap]
+    Source: '/rustc/library/std/src/collections/hash/map.rs', lines 245:0-250:1
+    Name pattern: [std::collections::hash::map::HashMap]
+    Visibility: public -/
+@[rust_type "std::collections::hash::map::HashMap"]
+axiom std.collections.hash.map.HashMap (K : Type _) (V : Type _) (S : Type _)
+  (A : Type _) : Type
+
+/-- [std::hash::random::RandomState]
+    Source: '/rustc/library/std/src/hash/random.rs', lines 35:0-35:22
+    Name pattern: [std::hash::random::RandomState]
+    Visibility: public -/
+@[rust_type "std::hash::random::RandomState"]
+axiom std.hash.random.RandomState : Type
+
+/-- [std::collections::hash::map::{std::collections::hash::map::HashMap<K, V, std::hash::random::RandomState, alloc::alloc::Global>}::new]:
+    Source: '/rustc/library/std/src/collections/hash/map.rs', lines 269:4-269:46
+    Name pattern: [std::collections::hash::map::{std::collections::hash::map::HashMap<@K, @V, std::hash::random::RandomState, alloc::alloc::Global>}::new]
+    Visibility: public -/
+@[rust_fun
+  "std::collections::hash::map::{std::collections::hash::map::HashMap<@K, @V, std::hash::random::RandomState, alloc::alloc::Global>}::new"]
+axiom std.collections.hash.map.HashMapKVRandomStateGlobal.new
+  (K : Type _) (V : Type _) :
+  Result (std.collections.hash.map.HashMap K V std.hash.random.RandomState
+    alloc.alloc.Global)
+
+/-- [std::collections::hash::map::{std::collections::hash::map::HashMap<K, V, S, A>}::insert]:
+    Source: '/rustc/library/std/src/collections/hash/map.rs', lines 1332:4-1332:53
+    Name pattern: [std::collections::hash::map::{std::collections::hash::map::HashMap<@K, @V, @S, @A>}::insert]
+    Visibility: public -/
+@[rust_fun
+  "std::collections::hash::map::{std::collections::hash::map::HashMap<@K, @V, @S, @A>}::insert"]
+axiom std.collections.hash.map.HashMap.insert
+  {K : Type _} {V : Type _} {S : Type _} {A : Type _} {Clause2_Hasher : Type _}
+  (corecmpEqInst : core.cmp.Eq K) (corehashHashInst : core.hash.Hash K)
+  (corehashBuildHasherInst : core.hash.BuildHasher S Clause2_Hasher) :
+  std.collections.hash.map.HashMap K V S A → K → V → Result ((Option V)
+    × (std.collections.hash.map.HashMap K V S A))
+
+/-- [std::hash::random::DefaultHasher]
+    Source: '/rustc/library/std/src/hash/random.rs', lines 94:0-94:24
+    Name pattern: [std::hash::random::DefaultHasher]
+    Visibility: public -/
+@[rust_type "std::hash::random::DefaultHasher"]
+axiom std.hash.random.DefaultHasher : Type
+
+/-- [std::hash::random::{impl core::hash::Hasher for std::hash::random::DefaultHasher}::finish]:
+    Source: '/rustc/library/std/src/hash/random.rs', lines 140:4-140:27
+    Name pattern: [std::hash::random::{core::hash::Hasher<std::hash::random::DefaultHasher>}::finish]
+    Visibility: public -/
+@[rust_fun
+  "std::hash::random::{core::hash::Hasher<std::hash::random::DefaultHasher>}::finish"]
+axiom std.hash.random.DefaultHasher.Insts.CoreHashHasher.finish
+  : std.hash.random.DefaultHasher → Result Std.U64
+
+/-- [std::hash::random::{impl core::hash::Hasher for std::hash::random::DefaultHasher}::write]:
+    Source: '/rustc/library/std/src/hash/random.rs', lines 130:4-130:35
+    Name pattern: [std::hash::random::{core::hash::Hasher<std::hash::random::DefaultHasher>}::write]
+    Visibility: public -/
+@[rust_fun
+  "std::hash::random::{core::hash::Hasher<std::hash::random::DefaultHasher>}::write"]
+axiom std.hash.random.DefaultHasher.Insts.CoreHashHasher.write
+  :
+  std.hash.random.DefaultHasher → Slice Std.U8 → Result
+    std.hash.random.DefaultHasher
+
+/-- Trait implementation: [std::hash::random::{impl core::hash::Hasher for std::hash::random::DefaultHasher}]
+    Source: '/rustc/library/std/src/hash/random.rs', lines 125:0-125:29
+    Name pattern: [core::hash::Hasher<std::hash::random::DefaultHasher>] -/
+@[reducible, rust_trait_impl
+  "core::hash::Hasher<std::hash::random::DefaultHasher>"]
+def std.hash.random.DefaultHasher.Insts.CoreHashHasher : core.hash.Hasher
+  std.hash.random.DefaultHasher := {
+  finish := std.hash.random.DefaultHasher.Insts.CoreHashHasher.finish
+  write := std.hash.random.DefaultHasher.Insts.CoreHashHasher.write
+}
+
+/-- [std::hash::random::{impl core::hash::BuildHasher<std::hash::random::DefaultHasher> for std::hash::random::RandomState}::build_hasher]:
+    Source: '/rustc/library/std/src/hash/random.rs', lines 83:4-83:43
+    Name pattern: [std::hash::random::{core::hash::BuildHasher<std::hash::random::RandomState, std::hash::random::DefaultHasher>}::build_hasher]
+    Visibility: public -/
+@[rust_fun
+  "std::hash::random::{core::hash::BuildHasher<std::hash::random::RandomState, std::hash::random::DefaultHasher>}::build_hasher"]
+axiom
+  std.hash.random.RandomState.Insts.CoreHashBuildHasherDefaultHasher.build_hasher
+  : std.hash.random.RandomState → Result std.hash.random.DefaultHasher
+
+/-- Trait implementation: [std::hash::random::{impl core::hash::BuildHasher<std::hash::random::DefaultHasher> for std::hash::random::RandomState}]
+    Source: '/rustc/library/std/src/hash/random.rs', lines 80:0-80:32
+    Name pattern: [core::hash::BuildHasher<std::hash::random::RandomState, std::hash::random::DefaultHasher>] -/
+@[reducible, rust_trait_impl
+  "core::hash::BuildHasher<std::hash::random::RandomState, std::hash::random::DefaultHasher>"]
+def std.hash.random.RandomState.Insts.CoreHashBuildHasherDefaultHasher :
+  core.hash.BuildHasher std.hash.random.RandomState
+  std.hash.random.DefaultHasher := {
+  HasherInst := std.hash.random.DefaultHasher.Insts.CoreHashHasher
+  build_hasher :=
+    std.hash.random.RandomState.Insts.CoreHashBuildHasherDefaultHasher.build_hasher
+}
+
 /-- [operation_pool::filter_limit_operations]: loop 0:
-    Source: 'beacon_node/operation_pool/src/lib.rs', lines 1:0-864:5 -/
+    Source: 'beacon_node/operation_pool/src/lib.rs', lines 1:0-877:5 -/
 @[rust_loop]
 def filter_limit_operations_loop
   {T : Type _} {V : Type _} {I : Type _} {F : Type _} {G : Type _}
@@ -63,7 +192,7 @@ def filter_limit_operations_loop
 partial_fixpoint
 
 /-- [operation_pool::filter_limit_operations]:
-    Source: 'beacon_node/operation_pool/src/lib.rs', lines 843:0-866:1 -/
+    Source: 'beacon_node/operation_pool/src/lib.rs', lines 856:0-879:1 -/
 def filter_limit_operations
   {T : Type _} {V : Type _} {I : Type _} {F : Type _} {G : Type _}
   {Clause0_IntoIter : Type _}
@@ -309,5 +438,42 @@ def max_cover.select_items
   := do
   max_cover.select_items_loop MaxCoverInst
     { start := 0#usize, «end» := limit } all_items (alloc.vec.Vec.new T)
+
+/-- Trait declaration: [operation_pool::validator_map::ValidatorIndexed]
+    Source: 'beacon_node/operation_pool/src/validator_map.rs', lines 12:0-15:1
+    Visibility: public -/
+structure validator_map.ValidatorIndexed (Self : Type _) where
+  validator_index : Self → Result Std.U64
+
+/-- [operation_pool::validator_map::ValidatorMap]
+    Source: 'beacon_node/operation_pool/src/validator_map.rs', lines 23:0-25:1
+    Visibility: public -/
+structure validator_map.ValidatorMap (V : Type _) where
+  map : std.collections.hash.map.HashMap Std.U64 V std.hash.random.RandomState
+    alloc.alloc.Global
+
+/-- [operation_pool::validator_map::{operation_pool::validator_map::ValidatorMap<V>}::new]:
+    Source: 'beacon_node/operation_pool/src/validator_map.rs', lines 29:4-33:5
+    Visibility: public -/
+def validator_map.ValidatorMap.new
+  (V : Type _) : Result (validator_map.ValidatorMap V) := do
+  let hm ← std.collections.hash.map.HashMapKVRandomStateGlobal.new Std.U64 V
+  ok { map := hm }
+
+/-- [operation_pool::validator_map::{operation_pool::validator_map::ValidatorMap<V>}::insert]:
+    Source: 'beacon_node/operation_pool/src/validator_map.rs', lines 60:4-63:5
+    Visibility: public -/
+def validator_map.ValidatorMap.insert
+  {V : Type _} (ValidatorIndexedInst : validator_map.ValidatorIndexed V)
+  (self : validator_map.ValidatorMap V) (value : V) :
+  Result ((Option V) × (validator_map.ValidatorMap V))
+  := do
+  let index ← ValidatorIndexedInst.validator_index value
+  let (o, hm) ←
+    std.collections.hash.map.HashMap.insert core.cmp.EqU64
+      U64.Insts.CoreHashHash
+      std.hash.random.RandomState.Insts.CoreHashBuildHasherDefaultHasher
+      self.map index value
+  ok (o, { map := hm })
 
 end operation_pool
