@@ -8,6 +8,7 @@ on:
       - formalhouse
     paths:
       - 'beacon_node/operation_pool/src/lib.rs'
+      - 'beacon_node/operation_pool/src/max_cover.rs'
       - 'consensus/state_processing/src/per_block_processing/verify_exit.rs'
       - 'consensus/state_processing/src/per_block_processing/verify_proposer_slashing.rs'
       - 'consensus/state_processing/src/per_block_processing/errors.rs'
@@ -21,6 +22,7 @@ on:
   pull_request:
     paths:
       - 'beacon_node/operation_pool/src/lib.rs'
+      - 'beacon_node/operation_pool/src/max_cover.rs'
       - 'consensus/state_processing/src/per_block_processing/verify_exit.rs'
       - 'consensus/state_processing/src/per_block_processing/verify_proposer_slashing.rs'
       - 'consensus/state_processing/src/per_block_processing/errors.rs'

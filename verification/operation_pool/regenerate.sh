@@ -26,7 +26,8 @@ translate() {
     )
 
     # Aeneas: LLBC to Lean. It names the output after the LLBC file.
-    "$AENEAS" -backend lean "$OUT/pure.llbc" -dest "$OUT"
+    # `-loops-to-rec`: a loop becomes a recursive function, the form the proofs unfold.
+    "$AENEAS" -backend lean "$OUT/pure.llbc" -dest "$OUT" -loops-to-rec
 
     mv "$OUT/Pure.lean" "$HERE/$2/Generated.lean"
     echo "wrote $HERE/$2/Generated.lean"
@@ -56,6 +57,9 @@ translate consensus/state_processing StateProcessing
 
 SELECTION=(
     --start-from 'crate::filter_limit_operations'
+    --start-from 'crate::max_cover::non_zero_items'
+    --start-from 'crate::max_cover::select_items'
     --include 'crate::filter_limit_operations'
+    --include 'crate::max_cover'
 )
 translate beacon_node/operation_pool OperationPool
