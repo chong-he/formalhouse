@@ -18,6 +18,7 @@ subDir = "backends/lean"
 [[lean_lib]]
 name = "StateProcessing"
 
-# `filter_limit_operations`, `maximum_cover` and `ValidatorMap` of the `operation_pool` crate.
+# `filter_limit_operations`, `maximum_cover`, `ValidatorMap` and the exclusion set of the
+# `operation_pool` crate.
 [[lean_lib]]
 name = "OperationPool"

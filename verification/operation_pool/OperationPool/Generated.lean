@@ -88,6 +88,52 @@ axiom std.collections.hash.map.HashMap.insert
   std.collections.hash.map.HashMap K V S A → K → V → Result ((Option V)
     × (std.collections.hash.map.HashMap K V S A))
 
+/-- [std::collections::hash::set::HashSet]
+    Source: '/rustc/library/std/src/collections/hash/set.rs', lines 126:0-130:1
+    Name pattern: [std::collections::hash::set::HashSet]
+    Visibility: public -/
+@[rust_type "std::collections::hash::set::HashSet"]
+axiom std.collections.hash.set.HashSet (T : Type _) (S : Type _) (A : Type _) :
+  Type
+
+/-- [std::collections::hash::set::{std::collections::hash::set::HashSet<T, std::hash::random::RandomState, alloc::alloc::Global>}::with_capacity]:
+    Source: '/rustc/library/std/src/collections/hash/set.rs', lines 169:4-169:68
+    Name pattern: [std::collections::hash::set::{std::collections::hash::set::HashSet<@T, std::hash::random::RandomState, alloc::alloc::Global>}::with_capacity]
+    Visibility: public -/
+@[rust_fun
+  "std::collections::hash::set::{std::collections::hash::set::HashSet<@T, std::hash::random::RandomState, alloc::alloc::Global>}::with_capacity"]
+axiom std.collections.hash.set.HashSetTRandomStateGlobal.with_capacity
+  (T : Type _) :
+  Std.Usize → Result (std.collections.hash.set.HashSet T
+    std.hash.random.RandomState alloc.alloc.Global)
+
+/-- [std::collections::hash::set::{std::collections::hash::set::HashSet<T, S, A>}::contains]:
+    Source: '/rustc/library/std/src/collections/hash/set.rs', lines 806:4-809:21
+    Name pattern: [std::collections::hash::set::{std::collections::hash::set::HashSet<@T, @S, @A>}::contains]
+    Visibility: public -/
+@[rust_fun
+  "std::collections::hash::set::{std::collections::hash::set::HashSet<@T, @S, @A>}::contains"]
+axiom std.collections.hash.set.HashSet.contains
+  {T : Type _} {S : Type _} {A : Type _} {Q : Type _} {Clause2_Hasher : Type _}
+  (corecmpEqInst : core.cmp.Eq T) (corehashHashInst : core.hash.Hash T)
+  (corehashBuildHasherInst : core.hash.BuildHasher S Clause2_Hasher)
+  (coreborrowBorrowInst : core.borrow.Borrow T Q) (corehashHashInst1 :
+  core.hash.Hash Q) (corecmpEqInst1 : core.cmp.Eq Q) :
+  std.collections.hash.set.HashSet T S A → Q → Result Bool
+
+/-- [std::collections::hash::set::{std::collections::hash::set::HashSet<T, S, A>}::insert]:
+    Source: '/rustc/library/std/src/collections/hash/set.rs', lines 1034:4-1034:46
+    Name pattern: [std::collections::hash::set::{std::collections::hash::set::HashSet<@T, @S, @A>}::insert]
+    Visibility: public -/
+@[rust_fun
+  "std::collections::hash::set::{std::collections::hash::set::HashSet<@T, @S, @A>}::insert"]
+axiom std.collections.hash.set.HashSet.insert
+  {T : Type _} {S : Type _} {A : Type _} {Clause2_Hasher : Type _}
+  (corecmpEqInst : core.cmp.Eq T) (corehashHashInst : core.hash.Hash T)
+  (corehashBuildHasherInst : core.hash.BuildHasher S Clause2_Hasher) :
+  std.collections.hash.set.HashSet T S A → T → Result (Bool ×
+    (std.collections.hash.set.HashSet T S A))
+
 /-- [std::hash::random::DefaultHasher]
     Source: '/rustc/library/std/src/hash/random.rs', lines 94:0-94:24
     Name pattern: [std::hash::random::DefaultHasher]
@@ -149,8 +195,78 @@ def std.hash.random.RandomState.Insts.CoreHashBuildHasherDefaultHasher :
     std.hash.random.RandomState.Insts.CoreHashBuildHasherDefaultHasher.build_hasher
 }
 
+/-- [alloy_primitives::bits::fixed::FixedBytes]
+    Source: '/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/alloy-primitives-1.7.3/src/bits/fixed.rs', lines 24:0-24:37
+    Name pattern: [alloy_primitives::bits::fixed::FixedBytes]
+    Visibility: public -/
+@[reducible, rust_type "alloy_primitives::bits::fixed::FixedBytes"]
+def alloy_primitives.bits.fixed.FixedBytes (N : Std.Usize) := Array Std.U8 N
+
+/-- [bls::generic_signature::GenericSignature]
+    Source: 'crypto/bls/src/generic_signature.rs', lines 68:0-68:37
+    Name pattern: [bls::generic_signature::GenericSignature]
+    Visibility: public -/
+@[rust_type "bls::generic_signature::GenericSignature"]
+axiom bls.generic_signature.GenericSignature (Pub : Type _) (Sig : Type _) :
+  Type
+
+/-- [blst::min_pk::PublicKey]
+    Source: '/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/blst-0.3.17/src/lib.rs', lines 811:8-811:28; this code is generated from a macro invocation at: '/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/blst-0.3.17/src/lib.rs', lines 2206:4-2245:5
+    Name pattern: [blst::min_pk::PublicKey]
+    Visibility: public -/
+@[rust_type "blst::min_pk::PublicKey"]
+axiom blst.min_pk.PublicKey : Type
+
+/-- [blst::min_pk::Signature]
+    Source: '/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/blst-0.3.17/src/lib.rs', lines 1097:8-1097:28; this code is generated from a macro invocation at: '/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/blst-0.3.17/src/lib.rs', lines 2206:4-2245:5
+    Name pattern: [blst::min_pk::Signature]
+    Visibility: public -/
+@[rust_type "blst::min_pk::Signature"]
+axiom blst.min_pk.Signature : Type
+
+/-- [types::core::slot_epoch::Slot]
+    Source: 'consensus/types/src/core/slot_epoch.rs', lines 27:0-27:15
+    Name pattern: [types::core::slot_epoch::Slot]
+    Visibility: public -/
+@[rust_type "types::core::slot_epoch::Slot"]
+axiom types.core.slot_epoch.Slot : Type
+
+/-- [types::block::beacon_block_header::BeaconBlockHeader]
+    Source: 'consensus/types/src/block/beacon_block_header.rs', lines 20:0-20:28
+    Name pattern: [types::block::beacon_block_header::BeaconBlockHeader]
+    Visibility: public -/
+@[rust_type "types::block::beacon_block_header::BeaconBlockHeader"]
+structure types.block.beacon_block_header.BeaconBlockHeader where
+  slot : types.core.slot_epoch.Slot
+  proposer_index : Std.U64
+  parent_root : alloy_primitives.bits.fixed.FixedBytes 32#usize
+  state_root : alloy_primitives.bits.fixed.FixedBytes 32#usize
+  body_root : alloy_primitives.bits.fixed.FixedBytes 32#usize
+
+/-- [types::block::signed_beacon_block_header::SignedBeaconBlockHeader]
+    Source: 'consensus/types/src/block/signed_beacon_block_header.rs', lines 19:0-19:34
+    Name pattern: [types::block::signed_beacon_block_header::SignedBeaconBlockHeader]
+    Visibility: public -/
+@[rust_type
+  "types::block::signed_beacon_block_header::SignedBeaconBlockHeader"]
+structure types.block.signed_beacon_block_header.SignedBeaconBlockHeader where
+  message : types.block.beacon_block_header.BeaconBlockHeader
+  signature : bls.generic_signature.GenericSignature blst.min_pk.PublicKey
+    blst.min_pk.Signature
+
+/-- [types::slashing::proposer_slashing::ProposerSlashing]
+    Source: 'consensus/types/src/slashing/proposer_slashing.rs', lines 14:0-14:27
+    Name pattern: [types::slashing::proposer_slashing::ProposerSlashing]
+    Visibility: public -/
+@[rust_type "types::slashing::proposer_slashing::ProposerSlashing"]
+structure types.slashing.proposer_slashing.ProposerSlashing where
+  signed_header_1 :
+    types.block.signed_beacon_block_header.SignedBeaconBlockHeader
+  signed_header_2 :
+    types.block.signed_beacon_block_header.SignedBeaconBlockHeader
+
 /-- [operation_pool::filter_limit_operations]: loop 0:
-    Source: 'beacon_node/operation_pool/src/lib.rs', lines 1:0-877:5 -/
+    Source: 'beacon_node/operation_pool/src/lib.rs', lines 1:0-894:5 -/
 @[rust_loop]
 def filter_limit_operations_loop
   {T : Type _} {V : Type _} {I : Type _} {F : Type _} {G : Type _}
@@ -192,7 +308,7 @@ def filter_limit_operations_loop
 partial_fixpoint
 
 /-- [operation_pool::filter_limit_operations]:
-    Source: 'beacon_node/operation_pool/src/lib.rs', lines 856:0-879:1 -/
+    Source: 'beacon_node/operation_pool/src/lib.rs', lines 873:0-896:1 -/
 def filter_limit_operations
   {T : Type _} {V : Type _} {I : Type _} {F : Type _} {G : Type _}
   {Clause0_IntoIter : Type _}
@@ -212,6 +328,119 @@ def filter_limit_operations
     coreopsfunctionFnFTupleSharedATBoolInst
     coreopsfunctionFnGTupleSharedATVInst filter mapping limit
     (alloc.vec.Vec.new V) operations1
+
+/-- [operation_pool::insert_proposer_slashing_indices]: loop 0:
+    Source: 'beacon_node/operation_pool/src/lib.rs', lines 903:4-905:5 -/
+@[rust_loop]
+def insert_proposer_slashing_indices_loop
+  (iter : core.slice.iter.Iter
+  types.slashing.proposer_slashing.ProposerSlashing)
+  (indices : std.collections.hash.set.HashSet Std.U64
+  std.hash.random.RandomState alloc.alloc.Global) :
+  Result (std.collections.hash.set.HashSet Std.U64 std.hash.random.RandomState
+    alloc.alloc.Global)
+  := do
+  let (o, iter1) ← core.slice.iter.IteratorSliceIter.next iter
+  match o with
+  | none => ok indices
+  | some slashing =>
+    let (_, indices1) ←
+      std.collections.hash.set.HashSet.insert core.cmp.EqU64
+        U64.Insts.CoreHashHash
+        std.hash.random.RandomState.Insts.CoreHashBuildHasherDefaultHasher
+        indices slashing.signed_header_1.message.proposer_index
+    insert_proposer_slashing_indices_loop iter1 indices1
+partial_fixpoint
+
+/-- [operation_pool::insert_proposer_slashing_indices]:
+    Source: 'beacon_node/operation_pool/src/lib.rs', lines 902:0-906:1 -/
+def insert_proposer_slashing_indices
+  (indices : std.collections.hash.set.HashSet Std.U64
+  std.hash.random.RandomState alloc.alloc.Global)
+  (slashings : Slice types.slashing.proposer_slashing.ProposerSlashing) :
+  Result (std.collections.hash.set.HashSet Std.U64 std.hash.random.RandomState
+    alloc.alloc.Global)
+  := do
+  let iter ←
+    SharedSlice.Insts.CoreIterTraitsCollectIntoIteratorSharedIter.into_iter
+      slashings
+  insert_proposer_slashing_indices_loop iter indices
+
+/-- [operation_pool::insert_common_attesting_indices]: loop 0:
+    Source: 'beacon_node/operation_pool/src/lib.rs', lines 917:4-919:5 -/
+@[rust_loop]
+def insert_common_attesting_indices_loop0
+  (iter : core.slice.iter.Iter Std.U64)
+  (in_first : std.collections.hash.set.HashSet Std.U64
+  std.hash.random.RandomState alloc.alloc.Global) :
+  Result (std.collections.hash.set.HashSet Std.U64 std.hash.random.RandomState
+    alloc.alloc.Global)
+  := do
+  let (o, iter1) ← core.slice.iter.IteratorSliceIter.next iter
+  match o with
+  | none => ok in_first
+  | some index =>
+    let (_, in_first1) ←
+      std.collections.hash.set.HashSet.insert core.cmp.EqU64
+        U64.Insts.CoreHashHash
+        std.hash.random.RandomState.Insts.CoreHashBuildHasherDefaultHasher
+        in_first index
+    insert_common_attesting_indices_loop0 iter1 in_first1
+partial_fixpoint
+
+/-- [operation_pool::insert_common_attesting_indices]: loop 1:
+    Source: 'beacon_node/operation_pool/src/lib.rs', lines 920:4-924:5 -/
+@[rust_loop]
+def insert_common_attesting_indices_loop1
+  (iter : core.slice.iter.Iter Std.U64)
+  (indices : std.collections.hash.set.HashSet Std.U64
+  std.hash.random.RandomState alloc.alloc.Global)
+  (in_first : std.collections.hash.set.HashSet Std.U64
+  std.hash.random.RandomState alloc.alloc.Global) :
+  Result (std.collections.hash.set.HashSet Std.U64 std.hash.random.RandomState
+    alloc.alloc.Global)
+  := do
+  let (o, iter1) ← core.slice.iter.IteratorSliceIter.next iter
+  match o with
+  | none => ok indices
+  | some index =>
+    let b ←
+      std.collections.hash.set.HashSet.contains core.cmp.EqU64
+        U64.Insts.CoreHashHash
+        std.hash.random.RandomState.Insts.CoreHashBuildHasherDefaultHasher
+        (core.borrow.Borrow.Blanket Std.U64) U64.Insts.CoreHashHash
+        core.cmp.EqU64 in_first index
+    if b
+    then
+      let (_, indices1) ←
+        std.collections.hash.set.HashSet.insert core.cmp.EqU64
+          U64.Insts.CoreHashHash
+          std.hash.random.RandomState.Insts.CoreHashBuildHasherDefaultHasher
+          indices index
+      insert_common_attesting_indices_loop1 iter1 indices1 in_first
+    else insert_common_attesting_indices_loop1 iter1 indices in_first
+partial_fixpoint
+
+/-- [operation_pool::insert_common_attesting_indices]:
+    Source: 'beacon_node/operation_pool/src/lib.rs', lines 915:0-925:1 -/
+def insert_common_attesting_indices
+  (indices : std.collections.hash.set.HashSet Std.U64
+  std.hash.random.RandomState alloc.alloc.Global) (first : Slice Std.U64)
+  (second : Slice Std.U64) :
+  Result (std.collections.hash.set.HashSet Std.U64 std.hash.random.RandomState
+    alloc.alloc.Global)
+  := do
+  let i := Slice.len first
+  let in_first ←
+    std.collections.hash.set.HashSetTRandomStateGlobal.with_capacity Std.U64 i
+  let iter ←
+    SharedSlice.Insts.CoreIterTraitsCollectIntoIteratorSharedIter.into_iter
+      first
+  let in_first1 ← insert_common_attesting_indices_loop0 iter in_first
+  let iter1 ←
+    SharedSlice.Insts.CoreIterTraitsCollectIntoIteratorSharedIter.into_iter
+      second
+  insert_common_attesting_indices_loop1 iter1 indices in_first1
 
 /-- Trait declaration: [operation_pool::max_cover::MaxCover]
     Source: 'beacon_node/operation_pool/src/max_cover.rs', lines 11:0-31:1
@@ -440,20 +669,20 @@ def max_cover.select_items
     { start := 0#usize, «end» := limit } all_items (alloc.vec.Vec.new T)
 
 /-- Trait declaration: [operation_pool::validator_map::ValidatorIndexed]
-    Source: 'beacon_node/operation_pool/src/validator_map.rs', lines 12:0-15:1
+    Source: 'beacon_node/operation_pool/src/validator_map.rs', lines 9:0-12:1
     Visibility: public -/
 structure validator_map.ValidatorIndexed (Self : Type _) where
   validator_index : Self → Result Std.U64
 
 /-- [operation_pool::validator_map::ValidatorMap]
-    Source: 'beacon_node/operation_pool/src/validator_map.rs', lines 23:0-25:1
+    Source: 'beacon_node/operation_pool/src/validator_map.rs', lines 20:0-22:1
     Visibility: public -/
 structure validator_map.ValidatorMap (V : Type _) where
   map : std.collections.hash.map.HashMap Std.U64 V std.hash.random.RandomState
     alloc.alloc.Global
 
 /-- [operation_pool::validator_map::{operation_pool::validator_map::ValidatorMap<V>}::new]:
-    Source: 'beacon_node/operation_pool/src/validator_map.rs', lines 29:4-33:5
+    Source: 'beacon_node/operation_pool/src/validator_map.rs', lines 26:4-30:5
     Visibility: public -/
 def validator_map.ValidatorMap.new
   (V : Type _) : Result (validator_map.ValidatorMap V) := do
@@ -461,7 +690,7 @@ def validator_map.ValidatorMap.new
   ok { map := hm }
 
 /-- [operation_pool::validator_map::{operation_pool::validator_map::ValidatorMap<V>}::insert]:
-    Source: 'beacon_node/operation_pool/src/validator_map.rs', lines 60:4-63:5
+    Source: 'beacon_node/operation_pool/src/validator_map.rs', lines 57:4-60:5
     Visibility: public -/
 def validator_map.ValidatorMap.insert
   {V : Type _} (ValidatorIndexedInst : validator_map.ValidatorIndexed V)

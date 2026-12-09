@@ -59,10 +59,14 @@ SELECTION=(
     --start-from 'crate::filter_limit_operations'
     --start-from 'crate::max_cover::non_zero_items'
     --start-from 'crate::max_cover::select_items'
+    --start-from 'crate::insert_proposer_slashing_indices'
+    --start-from 'crate::insert_common_attesting_indices'
     --start-from 'crate::validator_map::ValidatorMap::new'
     --start-from 'crate::validator_map::ValidatorMap::insert'
     --include 'crate::filter_limit_operations'
     --include 'crate::max_cover'
+    --include 'crate::insert_proposer_slashing_indices'
+    --include 'crate::insert_common_attesting_indices'
     --include 'crate::validator_map'
 )
 translate beacon_node/operation_pool OperationPool
