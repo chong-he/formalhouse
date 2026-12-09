@@ -114,6 +114,4 @@ theorem filter_limit_operations_eq (cloneInst : core.clone.Clone T) (operations 
 
 end
 
-#check @filter_limit_operations_eq
-
 end operation_pool
