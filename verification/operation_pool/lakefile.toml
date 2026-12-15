@@ -1,5 +1,5 @@
 name = "operation_pool_proofs"
-defaultTargets = ["StateProcessing", "OperationPool"]
+defaultTargets = ["StateProcessing", "OperationPool", "EthLibOps"]
 
 # A name that does not resolve is an error, not a new variable.
 [leanOptions]
@@ -13,6 +13,17 @@ name = "aeneas"
 git = "https://github.com/AeneasVerif/aeneas"
 rev = "fb44cb400eb6bfe7dce97422ebe8fa748b7e4f9b"
 subDir = "backends/lean"
+
+# EthLib: the Lean spec of the consensus layer. Same revision as `consensus/state_processing/proofs`.
+[[require]]
+name = "EthLib"
+git = "https://github.com/ethereum/EthLib"
+rev = "e73a0744c23bf728eb0df48ff856222735a80b15"
+
+# Proofs on the spec alone: the slashings and the exits of a block succeed when the state has
+# room for them.
+[[lean_lib]]
+name = "EthLibOps"
 
 # The `verify_exit` and `verify_proposer_slashing` cores of the `state_processing` crate.
 [[lean_lib]]

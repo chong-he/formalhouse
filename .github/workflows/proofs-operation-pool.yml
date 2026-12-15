@@ -49,7 +49,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        lib: [StateProcessing, OperationPool]
+        lib: [StateProcessing, OperationPool, EthLibOps]
     uses: ./.github/workflows/lean-proofs.yml
     with:
       proofs-dir: verification/operation_pool
