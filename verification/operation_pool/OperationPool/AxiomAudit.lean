@@ -1,5 +1,4 @@
-import OperationPool.ExclusionSet
-import OperationPool.MaxCover
+import OperationPool.Bridge.ToSpec
 import OperationPool.ValidatorMap
 import Lean.Util.CollectAxioms
 
@@ -17,9 +16,13 @@ The allowed axioms are the three standard ones and the ones that Aeneas declares
   passes to them.
 * Four types of the fields of a `ProposerSlashing`: the slot and the BLS signature.
 
+* The opaque types of `StateProcessing.Generated`. The bridge and the closures run the cores of
+  `verify_exit` and `verify_proposer_slashing`, so their theorems mention these types.
+
 Such an axiom says only that the type or the function exists. What the proofs assume of the
 behaviour of the hash tables is the `HashMapModel` parameter of each theorem in
-`OperationPool.ValidatorMap`, and the `HashSetModel` parameter in `OperationPool.ExclusionSet`.
+`OperationPool.ValidatorMap`, and the `HashSetModel` parameter in `OperationPool.ExclusionSet`
+and `OperationPool.Closures`.
 
 This runs at elaboration time, so `lake build` fails on a violation. CI also runs it directly
 with `lake env lean OperationPool/AxiomAudit.lean`, since Lake can replay a cached log.
@@ -47,7 +50,13 @@ def allowedAxioms : List Name := [
   ``operation_pool.bls.generic_signature.GenericSignature,
   ``operation_pool.blst.min_pk.PublicKey,
   ``operation_pool.blst.min_pk.Signature,
-  ``operation_pool.types.core.slot_epoch.Slot]
+  ``operation_pool.types.core.slot_epoch.Slot,
+  ``state_processing.blst.min_pk.PublicKey,
+  ``state_processing.bls.generic_public_key_bytes.GenericPublicKeyBytes,
+  ``state_processing.ssz_types.Error,
+  ``state_processing.types.state.beacon_state.BeaconStateError,
+  ``state_processing.consensus_context.ContextError,
+  ``state_processing.per_block_processing.signature_sets.Error]
 
 run_cmd do
   let env ← getEnv

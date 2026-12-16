@@ -30,6 +30,6 @@ name = "EthLibOps"
 name = "StateProcessing"
 
 # `filter_limit_operations`, `maximum_cover`, `ValidatorMap` and the exclusion set of the
-# `operation_pool` crate.
+# `operation_pool` crate, and the bridge from Lighthouse's checks to the spec.
 [[lean_lib]]
 name = "OperationPool"

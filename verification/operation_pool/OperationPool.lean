@@ -1,4 +1,9 @@
 import OperationPool.AxiomAudit
+import OperationPool.Bridge.Scalars
+import OperationPool.Bridge.StateCorr
+import OperationPool.Bridge.ToSpec
+import OperationPool.Closures
+import OperationPool.Concrete
 import OperationPool.ExclusionSet
 import OperationPool.FilterLimit
 import OperationPool.Generated
